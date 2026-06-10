@@ -1,0 +1,13 @@
+build/
+install/
+log/
+experiment_data/
+src/ugv_ws_official/
+
+.venv_yolo/
+.venv_yolo_ros/
+
+__pycache__/
+*.pyc
+
+.DS_Store

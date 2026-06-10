@@ -1,0 +1,10 @@
+std_msgs/Header header
+string reacq_id
+string object_id
+string object_class
+string item_id
+string failure_reason
+geometry_msgs/PoseStamped pose
+float32 expected_gain
+float32 motion_cost
+int32 priority

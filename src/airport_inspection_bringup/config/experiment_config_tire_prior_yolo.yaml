@@ -1,0 +1,114 @@
+world: "airport_visual_demo.world"
+method: "ours"
+detector_mode: "yolo_image"
+pose_mode: "prior"
+anchor_pose_source: "prior"
+use_manual_observation_goals: false
+max_reacquisition_per_item: 2
+max_reacquisition_total: 4
+navigation_timeout_s: 45.0
+navigation_acceptance_radius_m: 0.45
+navigation_yaw_acceptance_rad: 0.20
+navigation_acceptance_requires_yaw: false
+navigation_acceptance_frames: ["base_link", "base_footprint"]
+reacq_map_margin_m: 0.3
+reacq_footprint_radius_m: 0.16
+output_root: "/home/dell/airport_inspection_ws/experiment_data"
+yolo_model_path: "/home/dell/airport_inspection_ws/experiment_data/yolo_runs/tire_yolov8n/weights/best.pt"
+evidence_yolo_conf_threshold: 0.25
+target_confirm_min_area_ratio: 0.01
+full_view_min_area_ratio: 0.03
+full_view_max_area_ratio: 0.25
+visual_align_enabled: true
+visual_align_timeout_s: 4.0
+target_confirm_timeout_s: 5.0
+final_heading_correction_enabled: true
+final_heading_tolerance_rad: 0.10
+final_heading_timeout_s: 18.0
+heading_correction_angular_speed: 0.7
+visual_sweep_enabled: true
+visual_sweep_offsets_deg: [0, -10, 10, -20, 20, -30, 30]
+visual_sweep_settle_s: 0.6
+visual_sweep_yaw_tolerance_rad: 0.10
+allow_nav_failed_visual_fallback: false
+
+observation_safety:
+  publish_once: true
+  map_margin_m: 0.8
+  candidate_clearance_m: 0.65
+  path_clearance_m: 0.55
+  object_clearance_m: 1.6
+  same_class_ambiguity_margin_m: 0.2
+  approach_start: {x: 0.0, y: 0.0}
+  safe_region:
+    min_x: -3.0
+    max_x: 2.6
+    min_y: -14.2
+    max_y: -5.2
+
+observation_scoring:
+  score_threshold: 0.62
+  top_k_per_anchor: 3
+
+  candidate_radii_m: [2.0, 2.2, 2.4]
+  candidate_angles_deg: [0, -20, 20, -40, 40]
+
+  ideal_distance_m: 2.0
+  min_distance_m: 1.7
+  max_distance_m: 2.7
+
+  camera_hfov_deg: 69.0
+  camera_vfov_deg: 42.0
+
+  ideal_bbox_area_ratio: 0.12
+  min_bbox_area_ratio: 0.04
+  max_bbox_area_ratio: 0.22
+
+  weights:
+    map: 0.30
+    obstacle: 0.20
+    path: 0.10
+    view: 0.30
+    priority: 0.10
+
+objects:
+  - anchor_id: "tire_yolo_00"
+    class_name: "tire"
+    pose: {x: 4.0, y: -8.78, z: 0.34, yaw: 0.0}
+    size: {x: 0.68, y: 0.24, z: 0.68}
+    manual_observation_goals:
+      - name: "scan_conf_01"
+        x: 5.0
+        y: -8.78
+        yaw_deg: 180.0
+        priority: 0
+      - name: "scan_conf_02"
+        x: 3.0
+        y: -8.78
+        yaw_deg: 0.0
+        priority: 1
+      - name: "scan_conf_03"
+        x: 4.9659
+        y: -9.0388
+        yaw_deg: 165.0
+        priority: 2
+  - anchor_id: "tire_yolo_01"
+    class_name: "tire"
+    pose: {x: 4.0, y: -9.62, z: 0.34, yaw: 0.0}
+    size: {x: 0.68, y: 0.24, z: 0.68}
+    manual_observation_goals:
+      - name: "scan_conf_01"
+        x: 3.0
+        y: -9.62
+        yaw_deg: 0.0
+        priority: 0
+      - name: "scan_conf_02"
+        x: 3.134
+        y: -9.12
+        yaw_deg: -30.0
+        priority: 1
+      - name: "scan_conf_03"
+        x: 4.9659
+        y: -9.8788
+        yaw_deg: 165.0
+        priority: 2

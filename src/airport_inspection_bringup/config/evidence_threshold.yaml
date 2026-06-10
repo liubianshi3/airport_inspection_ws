@@ -1,0 +1,22 @@
+quality_weights:
+  visibility: 0.25
+  scale_score: 0.20
+  completeness: 0.20
+  sharpness_score: 0.15
+  exposure_score: 0.10
+  angle_score: 0.10
+
+decision:
+  pass_threshold: 0.75
+  suspect_threshold: 0.50
+
+sharpness_ref: 100.0
+
+scale_ranges:
+  tire: [0.05, 0.40]
+  wheel_chock: [0.02, 0.30]
+  landing_gear: [0.05, 0.50]
+  ground_line: [0.03, 0.50]
+  global: [0.10, 0.85]
+
+completeness_margin_px: 12

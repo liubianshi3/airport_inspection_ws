@@ -1,0 +1,18 @@
+topics:
+  image: "/camera/image_raw"
+  camera_info: "/camera/camera_info"
+  depth: "/camera/depth/image_raw"
+  depth_camera_info: "/camera/depth/camera_info"
+  pointcloud: "/camera/points"
+  scan: "/scan"
+  odom: "/odom"
+  cmd_vel: "/cmd_vel"
+  imu: "/imu"
+frames:
+  map: "map"
+  odom: "odom"
+  base: "base_footprint"
+  robot_body: "base_link"
+  camera: "3d_camera_link"
+  pan_tilt_camera: "pt_camera_link"
+  laser: "base_lidar_link"

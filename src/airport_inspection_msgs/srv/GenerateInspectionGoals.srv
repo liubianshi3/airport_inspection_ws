@@ -1,0 +1,5 @@
+SemanticAnchorArray anchors
+---
+InspectionGoalArray goals
+bool success
+string message

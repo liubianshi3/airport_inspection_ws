@@ -1,0 +1,499 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="airport_visual_demo">
+    <gui>
+      <camera name="user_camera">
+        <pose>-19 -24 18 0 0.62 0.78</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <scene>
+      <ambient>0.62 0.62 0.62 1</ambient>
+      <background>0.70 0.82 0.96 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <model name="airport_layout">
+      <static>true</static>
+      <link name="layout">
+        <collision name="ground_collision">
+          <pose>0 0 -0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>92 68 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <visual name="base_asphalt">
+          <pose>0 0 -0.031 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>92 68 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.20 0.22 0.22 1</ambient>
+            <diffuse>0.23 0.24 0.24 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="runway">
+          <pose>10 18 0.006 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>76 12 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.09 0.09 1</ambient>
+            <diffuse>0.10 0.11 0.11 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="taxiway">
+          <pose>4 3 0.009 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>62 6.5 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.16 0.17 0.16 1</ambient>
+            <diffuse>0.18 0.19 0.18 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="runway_connector">
+          <pose>0 10.5 0.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.5 18 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.16 0.17 0.16 1</ambient>
+            <diffuse>0.18 0.19 0.18 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="inspection_apron">
+          <pose>0 -11.5 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>44 25 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.34 0.35 0.34 1</ambient>
+            <diffuse>0.39 0.40 0.39 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="terminal_roof">
+          <pose>-14 -27.5 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>22 5 3.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.52 0.54 0.55 1</ambient>
+            <diffuse>0.58 0.60 0.62 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="terminal_windows">
+          <pose>-14 -24.95 1.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>20 0.08 1.45</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.18 0.26 1</ambient>
+            <diffuse>0.10 0.28 0.40 1</diffuse>
+            <specular>0.35 0.45 0.50 1</specular>
+          </material>
+        </visual>
+
+        <visual name="hangar">
+          <pose>20 -27 2.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>14 7 4.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.36 0.40 0.42 1</ambient>
+            <diffuse>0.40 0.45 0.47 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="hangar_door">
+          <pose>20 -23.45 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.08 2.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.13 0.15 0.16 1</ambient>
+            <diffuse>0.16 0.18 0.19 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="taxi_centerline">
+          <pose>4 3 0.024 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>58 0.18 0.014</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.78 0.04 1</ambient>
+            <diffuse>1.0 0.82 0.06 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="apron_centerline">
+          <pose>0 -6.5 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>34 0.16 0.014</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.78 0.04 1</ambient>
+            <diffuse>1.0 0.82 0.06 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="parking_stop_line">
+          <pose>4.2 -9.4 0.026 0 0 1.5708</pose>
+          <geometry>
+            <box>
+              <size>6.5 0.18 0.014</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.78 0.04 1</ambient>
+            <diffuse>1.0 0.82 0.06 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="runway_threshold_left">
+          <pose>-27 18 0.024 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 10 0.014</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.90 1</ambient>
+            <diffuse>0.96 0.96 0.92 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="runway_threshold_right">
+          <pose>47 18 0.024 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 10 0.014</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.90 1</ambient>
+            <diffuse>0.96 0.96 0.92 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="runway_dash_01">
+          <pose>-18 18 0.025 0 0 0</pose>
+          <geometry><box><size>5.2 0.28 0.014</size></box></geometry>
+          <material><ambient>0.94 0.94 0.90 1</ambient><diffuse>0.96 0.96 0.92 1</diffuse></material>
+        </visual>
+        <visual name="runway_dash_02">
+          <pose>-7 18 0.025 0 0 0</pose>
+          <geometry><box><size>5.2 0.28 0.014</size></box></geometry>
+          <material><ambient>0.94 0.94 0.90 1</ambient><diffuse>0.96 0.96 0.92 1</diffuse></material>
+        </visual>
+        <visual name="runway_dash_03">
+          <pose>4 18 0.025 0 0 0</pose>
+          <geometry><box><size>5.2 0.28 0.014</size></box></geometry>
+          <material><ambient>0.94 0.94 0.90 1</ambient><diffuse>0.96 0.96 0.92 1</diffuse></material>
+        </visual>
+        <visual name="runway_dash_04">
+          <pose>15 18 0.025 0 0 0</pose>
+          <geometry><box><size>5.2 0.28 0.014</size></box></geometry>
+          <material><ambient>0.94 0.94 0.90 1</ambient><diffuse>0.96 0.96 0.92 1</diffuse></material>
+        </visual>
+        <visual name="runway_dash_05">
+          <pose>26 18 0.025 0 0 0</pose>
+          <geometry><box><size>5.2 0.28 0.014</size></box></geometry>
+          <material><ambient>0.94 0.94 0.90 1</ambient><diffuse>0.96 0.96 0.92 1</diffuse></material>
+        </visual>
+        <visual name="runway_dash_06">
+          <pose>37 18 0.025 0 0 0</pose>
+          <geometry><box><size>5.2 0.28 0.014</size></box></geometry>
+          <material><ambient>0.94 0.94 0.90 1</ambient><diffuse>0.96 0.96 0.92 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="aircraft_mock">
+      <static>true</static>
+      <pose>4 -10 0 0 0 0</pose>
+      <link name="airframe">
+        <visual name="fuselage">
+          <pose>0 0 1.75 0 1.5708 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.55</radius>
+              <length>9.2</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.86 0.88 0.88 1</ambient>
+            <diffuse>0.92 0.94 0.94 1</diffuse>
+          </material>
+        </visual>
+        <visual name="nose">
+          <pose>4.8 0 1.75 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.56</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.86 0.88 0.88 1</ambient>
+            <diffuse>0.92 0.94 0.94 1</diffuse>
+          </material>
+        </visual>
+        <visual name="wing">
+          <pose>0 0 1.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 12 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.80 0.81 1</ambient>
+            <diffuse>0.84 0.86 0.87 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tailplane">
+          <pose>-4.0 0 2.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 4.2 0.10</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.80 0.81 1</ambient>
+            <diffuse>0.84 0.86 0.87 1</diffuse>
+          </material>
+        </visual>
+        <visual name="vertical_tail">
+          <pose>-4.2 0 2.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.1 0.12 1.45</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.26 0.40 0.64 1</ambient>
+            <diffuse>0.30 0.47 0.74 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <name>inspection_ground_line</name>
+      <uri>model://ground_line</uri>
+      <pose>4 -9.2 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>main_gear_mock</name>
+      <uri>model://landing_gear_mock</uri>
+      <pose>4 -9.2 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>left_main_tire</name>
+      <uri>model://aircraft_tire</uri>
+      <pose>4 -8.78 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>right_main_tire</name>
+      <uri>model://aircraft_tire</uri>
+      <pose>4 -9.62 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>front_chock</name>
+      <uri>model://wheel_chock</uri>
+      <pose>3.58 -8.78 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>rear_chock</name>
+      <uri>model://wheel_chock</uri>
+      <pose>4.42 -8.78 0 0 0 0</pose>
+    </include>
+
+    <model name="visual_occluder_cart">
+      <static>true</static>
+      <pose>1.4 -8.6 0 0 0 0.25</pose>
+      <link name="link">
+        <visual name="cart_body">
+          <pose>0 0 0.42 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.9 0.55 0.55</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.32 0.08 1</ambient>
+            <diffuse>0.92 0.38 0.10 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <pose>0 0 0.42 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.9 0.55 0.55</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="apron_floodlight_left">
+      <static>true</static>
+      <pose>-15 -5 0 0 0 0</pose>
+      <link name="link">
+        <visual name="pole">
+          <pose>0 0 3.0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>6</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.25 0.27 0.28 1</ambient>
+            <diffuse>0.30 0.32 0.34 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lamp_head">
+          <pose>0.25 0 6.1 0 0.35 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.28 0.24</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.92 0.62 1</ambient>
+            <diffuse>1.0 0.92 0.62 1</diffuse>
+            <emissive>0.6 0.5 0.28 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="apron_floodlight_right">
+      <static>true</static>
+      <pose>15 -5 0 0 0 0</pose>
+      <link name="link">
+        <visual name="pole">
+          <pose>0 0 3.0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>6</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.25 0.27 0.28 1</ambient>
+            <diffuse>0.30 0.32 0.34 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lamp_head">
+          <pose>-0.25 0 6.1 0 0.35 3.1416</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.28 0.24</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.92 0.62 1</ambient>
+            <diffuse>1.0 0.92 0.62 1</diffuse>
+            <emissive>0.6 0.5 0.28 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="apron_light_left" type="spot">
+      <pose>-15 -5 6.2 0 0.8 -0.25</pose>
+      <diffuse>1.0 0.92 0.74 1</diffuse>
+      <specular>0.4 0.4 0.3 1</specular>
+      <attenuation>
+        <range>45</range>
+        <constant>0.5</constant>
+        <linear>0.02</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0.45</inner_angle>
+        <outer_angle>1.05</outer_angle>
+        <falloff>0.8</falloff>
+      </spot>
+      <direction>0.7 -0.25 -1</direction>
+    </light>
+
+    <light name="apron_light_right" type="spot">
+      <pose>15 -5 6.2 0 0.8 3.35</pose>
+      <diffuse>1.0 0.92 0.74 1</diffuse>
+      <specular>0.4 0.4 0.3 1</specular>
+      <attenuation>
+        <range>45</range>
+        <constant>0.5</constant>
+        <linear>0.02</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0.45</inner_angle>
+        <outer_angle>1.05</outer_angle>
+        <falloff>0.8</falloff>
+      </spot>
+      <direction>-0.7 -0.25 -1</direction>
+    </light>
+
+    <physics name="default_physics" default="1" type="ode">
+      <gravity>0 0 -9.8066</gravity>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>50</iters>
+          <sor>1.0</sor>
+          <use_dynamic_moi_rescaling>0</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>100</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <magnetic_field>6.0e-6 2.3e-5 -4.2e-5</magnetic_field>
+    </physics>
+  </world>
+</sdf>

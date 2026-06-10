@@ -1,0 +1,5 @@
+position_error_m: 0.30
+yaw_error_deg: 15.0
+linear_velocity_mps: 0.05
+angular_velocity_radps: 0.05
+stable_time_s: 1.0

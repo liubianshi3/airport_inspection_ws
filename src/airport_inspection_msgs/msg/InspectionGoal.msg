@@ -1,0 +1,10 @@
+std_msgs/Header header
+string goal_id
+string object_id
+string object_class
+string viewpoint_name
+geometry_msgs/PoseStamped pose
+string[] expected_items
+float32 expected_distance
+float32 expected_angle
+int32 priority

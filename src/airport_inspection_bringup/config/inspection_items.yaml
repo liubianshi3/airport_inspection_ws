@@ -1,0 +1,48 @@
+objects:
+  tire:
+    class_name: "tire"
+    required_items:
+      - tire_visible
+      - tire_full_view
+      - tire_scale_ok
+      - tire_clear
+    threshold: 0.75
+    priority: 1
+
+  wheel_chock:
+    class_name: "wheel_chock"
+    required_items:
+      - chock_visible
+      - chock_position_visible
+      - chock_not_occluded
+      - chock_clear
+    threshold: 0.75
+    priority: 1
+
+  landing_gear:
+    class_name: "landing_gear"
+    required_items:
+      - gear_visible
+      - gear_structure_visible
+      - gear_clear
+      - gear_angle_ok
+    threshold: 0.70
+    priority: 2
+
+  ground_line:
+    class_name: "ground_line"
+    required_items:
+      - line_visible
+      - line_continuity
+      - line_clear
+      - line_position_relative
+    threshold: 0.70
+    priority: 3
+
+  global:
+    class_name: "global"
+    required_items:
+      - scene_coverage_ok
+      - report_image_complete
+    threshold: 0.75
+    priority: 4

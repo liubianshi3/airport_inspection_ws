@@ -1,0 +1,19 @@
+world: "airport_visual_demo.world"
+method: "truth_baseline"
+detector_mode: "yolo_image"
+pose_mode: "gazebo_truth"
+anchor_pose_source: "truth"
+max_reacquisition_per_item: 2
+max_reacquisition_total: 4
+navigation_timeout_s: 45.0
+output_root: "/home/dell/airport_inspection_ws/experiment_data"
+
+objects:
+  - anchor_id: "tire_01"
+    class_name: "tire"
+    pose: {x: 4.0, y: -8.78, z: 0.34, yaw: 0.0}
+    size: {x: 0.68, y: 0.24, z: 0.68}
+  - anchor_id: "tire_02"
+    class_name: "tire"
+    pose: {x: 4.0, y: -9.62, z: 0.34, yaw: 0.0}
+    size: {x: 0.68, y: 0.24, z: 0.68}

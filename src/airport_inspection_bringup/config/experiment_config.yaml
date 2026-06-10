@@ -1,0 +1,34 @@
+world: "apron_basic.world"
+method: "ours"
+detector_mode: "v2_depth_pose_detection"
+pose_mode: "depth_pose_estimate"
+max_reacquisition_per_item: 2
+max_reacquisition_total: 8
+navigation_timeout_s: 35.0
+output_root: "/home/dell/airport_inspection_ws/experiment_data"
+
+objects:
+  - anchor_id: "tire_01"
+    class_name: "tire"
+    pose: {x: 2.40, y: 0.00, z: 0.34, yaw: 0.0}
+    size: {x: 0.68, y: 0.24, z: 0.68}
+  - anchor_id: "chock_front_01"
+    class_name: "wheel_chock"
+    pose: {x: 2.00, y: 0.00, z: 0.06, yaw: 0.0}
+    size: {x: 0.38, y: 0.18, z: 0.12}
+  - anchor_id: "chock_rear_01"
+    class_name: "wheel_chock"
+    pose: {x: 2.80, y: 0.00, z: 0.06, yaw: 0.0}
+    size: {x: 0.38, y: 0.18, z: 0.12}
+  - anchor_id: "landing_gear_01"
+    class_name: "landing_gear"
+    pose: {x: 2.40, y: 0.00, z: 0.90, yaw: 0.0}
+    size: {x: 0.75, y: 0.18, z: 1.20}
+  - anchor_id: "ground_line_01"
+    class_name: "ground_line"
+    pose: {x: 2.25, y: 0.00, z: 0.02, yaw: 0.0}
+    size: {x: 4.00, y: 0.08, z: 0.02}
+  - anchor_id: "scene_global_01"
+    class_name: "global"
+    pose: {x: 2.35, y: 0.00, z: 0.35, yaw: 0.0}
+    size: {x: 4.50, y: 2.50, z: 1.20}

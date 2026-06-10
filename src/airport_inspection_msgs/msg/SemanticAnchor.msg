@@ -1,0 +1,10 @@
+std_msgs/Header header
+string anchor_id
+string class_name
+float32 confidence
+geometry_msgs/Pose pose_map
+int32 bbox_x
+int32 bbox_y
+int32 bbox_w
+int32 bbox_h
+string source

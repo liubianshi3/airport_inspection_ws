@@ -1,0 +1,54 @@
+tire:
+  viewpoints:
+    - name: tire_front
+      dx: -2.0
+      dy: 0.0
+      yaw_to_target: true
+      expected_items: [tire_visible, tire_full_view, tire_scale_ok]
+    - name: tire_side_three_quarter
+      dx: -1.8
+      dy: -0.6
+      yaw_to_target: true
+      expected_items: [tire_visible, tire_full_view, tire_scale_ok, tire_clear]
+
+wheel_chock:
+  viewpoints:
+    - name: chock_front
+      dx: -1.4
+      dy: 0.0
+      yaw_to_target: true
+      expected_items: [chock_visible, chock_position_visible]
+    - name: chock_side
+      dx: -0.2
+      dy: -1.2
+      yaw_to_target: true
+      expected_items: [chock_not_occluded, chock_clear]
+
+landing_gear:
+  viewpoints:
+    - name: gear_front
+      dx: -1.6
+      dy: 0.0
+      yaw_to_target: true
+      expected_items: [gear_visible, gear_structure_visible, gear_angle_ok]
+    - name: gear_side
+      dx: -0.4
+      dy: -1.2
+      yaw_to_target: true
+      expected_items: [gear_clear]
+
+ground_line:
+  viewpoints:
+    - name: line_oblique
+      dx: -0.25
+      dy: -1.2
+      yaw_to_target: true
+      expected_items: [line_visible, line_continuity, line_clear, line_position_relative]
+
+global:
+  viewpoints:
+    - name: scene_overview
+      dx: -1.8
+      dy: 1.4
+      yaw_to_target: true
+      expected_items: [scene_coverage_ok, report_image_complete]

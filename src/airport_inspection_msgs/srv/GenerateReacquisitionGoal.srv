@@ -1,0 +1,7 @@
+EvidenceScore score
+SemanticAnchorArray anchors
+geometry_msgs/PoseStamped current_pose
+---
+ReacquisitionGoal goal
+bool success
+string message

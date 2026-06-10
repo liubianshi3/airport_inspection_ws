@@ -1,0 +1,10 @@
+objects:
+  tire:
+    class_name: "tire"
+    required_items:
+      - tire_visible
+      - tire_full_view
+      - tire_scale_ok
+      - tire_clear
+    threshold: 0.75
+    priority: 1

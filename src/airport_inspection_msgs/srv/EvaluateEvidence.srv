@@ -1,0 +1,11 @@
+string run_id
+string goal_id
+string object_id
+string object_class
+string image_path
+string[] expected_items
+bool is_reacquisition
+---
+EvidenceScoreArray scores
+bool success
+string message

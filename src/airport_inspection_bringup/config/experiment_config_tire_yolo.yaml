@@ -1,0 +1,50 @@
+world: "airport_visual_demo.world"
+method: "ours"
+detector_mode: "yolo_depth"
+pose_mode: "yolo_depth_backprojection"
+anchor_pose_source: "prior_corrected_yolo"
+anchor_gate_mode: "prior_corrected_yolo"
+max_reacquisition_per_item: 2
+max_reacquisition_total: 4
+navigation_timeout_s: 45.0
+navigation_acceptance_radius_m: 0.9
+navigation_acceptance_frames: ["base_link", "base_footprint"]
+reacq_map_margin_m: 0.3
+reacq_footprint_radius_m: 0.16
+output_root: "/home/dell/airport_inspection_ws/experiment_data"
+yolo_model_path: "/home/dell/airport_inspection_ws/experiment_data/yolo_runs/tire_yolov8n/weights/best.pt"
+evidence_yolo_conf_threshold: 0.25
+target_confirm_min_area_ratio: 0.01
+full_view_min_area_ratio: 0.03
+full_view_max_area_ratio: 0.25
+visual_align_enabled: true
+visual_align_timeout_s: 22.0
+target_confirm_timeout_s: 8.0
+
+search:
+  target_class: "tire"
+  strategy: "predefined_waypoint_scan"
+  description: "Drive to pre-marked approximate tire zones, scan with YOLO-depth, then start inspection after tire anchor is found."
+  scan_at_start_s: 0.0
+  scan_duration_s: 12.0
+  accept_anchor_after_waypoint_index: 0
+  waypoints:
+    - id: "apron_entry"
+      pose: {x: 0.0, y: -5.5, yaw: -1.57}
+      scan_duration_s: 8.0
+    - id: "tire_front_standoff"
+      pose: {x: 2.4, y: -9.2, yaw: 0.0}
+      scan_duration_s: 20.0
+    - id: "tire_side_standoff"
+      pose: {x: 4.7, y: -7.7, yaw: -1.57}
+      scan_duration_s: 12.0
+
+objects:
+  - anchor_id: "tire_yolo_00"
+    class_name: "tire"
+    pose: {x: 4.0, y: -8.78, z: 0.34, yaw: 0.0}
+    size: {x: 0.68, y: 0.24, z: 0.68}
+  - anchor_id: "tire_yolo_01"
+    class_name: "tire"
+    pose: {x: 4.0, y: -9.62, z: 0.34, yaw: 0.0}
+    size: {x: 0.68, y: 0.24, z: 0.68}
